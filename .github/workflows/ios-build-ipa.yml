@@ -34,7 +34,24 @@ jobs:
         run: flutter analyze
 
       - name: Build ipa
-        run: flutter build ipa --release --no-codesign
+        # run: flutter build ipa --release --no-codesign
+        run: flutter build ios --simulator --debug
+
+      - name: Package simulator application
+        run: |
+          mkdir -p -v release-output
+
+          ditto -c -k --sequesterRsrc --keepParent \
+            "${{ steps.app.outputs.app_path }}" \
+            release-output/ios-simulator-app.zip
+
+      - name: Upload Simulator build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-simulator-${{ github.run_number }}
+          path: release-output/ios-simulator-app.zip
+          if-no-files-found: error
+          retention-days: 14
       
       - name: Is brew available
         run: brew --version
