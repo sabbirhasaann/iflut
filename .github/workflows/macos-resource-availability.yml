@@ -1,0 +1,17 @@
+nmae: Check MacOS Resource Availability
+
+on:
+  workflow_dispatch:
+
+jobs:
+  resources:
+    name: Check whether a resource is available
+    runs-on: macos-15
+
+    steps:
+      
+      - name: Check whether brew is installed
+        run: brew --version
+
+      - name: Check whether tree is installed
+        run: tree --version
