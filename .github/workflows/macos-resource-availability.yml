@@ -13,5 +13,10 @@ jobs:
       - name: Check whether brew is installed
         run: brew --version
 
+      - name: Install tree 
+        run: brew install tree
+      
       - name: Check whether tree is installed
         run: tree --version
+
+      
