@@ -47,3 +47,12 @@ jobs:
 
       - name: Current directory
         run: tree .
+
+      - name: List current directories
+        run: ls
+      
+      - name: Navigate to xcarchive
+        run: cd build/ios/archive/Runner.xcarchive
+      
+      - name: List files
+        run: ls
