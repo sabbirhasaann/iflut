@@ -19,4 +19,6 @@ jobs:
       - name: Check whether tree is installed
         run: tree --version
 
+      - name: Current directory tree
+        run: tree .
       
