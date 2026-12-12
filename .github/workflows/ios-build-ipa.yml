@@ -38,3 +38,12 @@ jobs:
       
       - name: Is brew available
         run: brew --version
+
+      - name: Install tree
+        run: brew install tree
+      
+      - name: Tree version
+        run: tree --version
+
+      - name: Current directory
+        run: tree .
