@@ -1,0 +1,80 @@
+
+name: iOS Release Archive - Unsigned
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+
+jobs:
+  build-ios:
+    name: Build Unsigned iOS Archive
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+          pub-cache: true
+
+      - name: Inspect Xcode
+        run: |
+          xcodebuild -version
+          xcode-select -p
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Flutter project
+        run: flutter analyze
+
+      - name: Build unsigned iOS archive
+        run: flutter build ipa --release --no-codesign
+
+      - name: Verify Xcode archive
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ARCHIVE_PATH=$(find build/ios/archive \
+            -maxdepth 1 \
+            -name '*.xcarchive' \
+            -print -quit)
+
+          if [ -z "$ARCHIVE_PATH" ]; then
+            echo "ERROR: No Xcode archive was generated."
+            exit 1
+          fi
+
+          echo "Archive found: $ARCHIVE_PATH"
+
+          APP_PATH="$ARCHIVE_PATH/Products/Applications/Runner.app"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: Runner.app was not found inside archive."
+            exit 1
+          fi
+
+          echo "Application bundle verified."
+
+          plutil -lint "$APP_PATH/Info.plist"
+
+      - name: Upload unsigned Xcode archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-unsigned-archive-${{ github.run_number }}
+          path: build/ios/archive/*.xcarchive
+          if-no-files-found: error
+          retention-days: 7
