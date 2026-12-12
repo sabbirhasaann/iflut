@@ -1,0 +1,54 @@
+name: iOS CLI
+
+on:
+  push:
+    branches: 
+      - main
+      
+  workflow_dispatch:
+  
+
+jobs:
+
+  ios-environment:
+    name: Prepare iOS build environment
+    runs-on: macos-15
+    
+    steps:
+      - name: Checkout repository
+        use: actions/checkout@v4
+
+      - name: Check current working directory
+        run:  pwd && ls
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.5
+          cache: true
+          pub-cache: true
+
+      - name: Inspect macOS
+        run: |
+          sw_vers
+          uname -m
+
+      - name: Inspect Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcode-select -p
+          xcrun --version
+
+      - name: Inspect Flutter
+        run: |
+          flutter --version
+          dart --version
+          flutter doctor -v
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze project
+        run: flutter analyze
