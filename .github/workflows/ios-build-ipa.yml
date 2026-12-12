@@ -34,7 +34,7 @@ jobs:
         run: flutter analyze
 
       - name: Build ipa
-        run: flutter build -ipa --release --no-codesign
+        run: flutter build ipa --release --no-codesign
       
       - name: Is brew available
         run: brew --version
