@@ -1,4 +1,4 @@
-nmae: Check MacOS Resource Availability
+name: Check MacOS Resource Availability
 
 on:
   workflow_dispatch:
