@@ -53,11 +53,25 @@ jobs:
       #     if-no-files-found: error
       #     retention-days: 14
 
+      - name: Package simulator app
+        run: |
+          mkdir -p release-output
+          cd build/ios/iphonesimulator/Runner.app
+          zip -r ../../../../release-output/ios-simulator-${{github.run_number}} .
+
+      # - name: Upload simulator build artifact
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: ios-simulator-${{ github.run_number }}
+      #     path: build/ios/iphonesimulator/Runner.app
+      #     if-no-files-found: error
+      
+
       - name: Upload simulator build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ios-simulator-${{ github.run_number }}
-          path: build/ios/iphonesimulator/Runner.app
+          name: zip-artifact-${{ github.run_num }}
+          path: release-output/
           if-no-files-found: error
       
       - name: Is brew available
