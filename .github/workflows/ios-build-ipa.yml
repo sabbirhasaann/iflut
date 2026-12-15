@@ -57,7 +57,7 @@ jobs:
         run: |
           mkdir -p release-output
           cd build/ios/iphonesimulator/Runner.app
-          zip -r ../../../../release-output/ios-simulator-${{github.run_number}} .
+          zip -r ../../../../release-output/ios-simulator-appetize.zip .
 
       # - name: Upload simulator build artifact
       #   uses: actions/upload-artifact@v7
@@ -74,6 +74,13 @@ jobs:
           path: release-output/
           if-no-files-found: error
       
+      - name: Upload to appetize
+        uses: appetizeio/github-action-appetize@v1.1.0
+        with:
+          apiToken: ${{ secrets.APPETIZE_API_TOKEN }}
+          appFile: release-output/ios-simulator-appetize.zip
+          platform: 'ios'
+          
       - name: Is brew available
         run: brew --version
 
