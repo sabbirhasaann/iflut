@@ -21,4 +21,7 @@ jobs:
 
       - name: Current directory tree
         run: tree .
+
+      - name: Check whether zip command is available
+        run: zip --version
       
